@@ -1,0 +1,16 @@
+## Note: super-shift-c will reload this config
+
+## Remove title bars from normal windows
+default_border none
+default_floating_border none
+
+# remove title bars from already-open windows
+for_window [class=".*"] border pixel 1
+
+
+## Toggle workspaces
+# super-1 will toggle between workspace 1 and the last
+workspace_auto_back_and_forth yes
+
+# super-tab will toggle workspaces
+bindsym $mod+Tab workspace back_and_forth
