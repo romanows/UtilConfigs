@@ -1,0 +1,40 @@
+## Misc
+export EDITOR=nvim
+export VISUAL=nvim
+
+
+## History config
+export HISTSIZE=25000
+export HISTFILESIZE=50000
+export HISTCONTROL=ignoreboth:erasedupsexport HISTSIZE=-1
+export HISTTIMEFORMAT="%F %T "
+shopt -s histappend
+
+## Terminal audit log
+log_detailed_history() {
+    local exit_code=$?
+
+    # Skip logging if you hit Enter on an empty prompt
+    local current_hist_num
+    current_hist_num=$(HISTTIMEFORMAT='' history 1 | awk '{print $1}')
+    if [[ "$current_hist_num" == "$LAST_LOGGED_HIST_NUM" ]]; then
+        return
+    fi
+    LAST_LOGGED_HIST_NUM="$current_hist_num"
+
+    # Extract raw command string
+    local cmd
+    cmd=$(HISTTIMEFORMAT='' history 1 | sed 's/^[ ]*[0-9]*[ ]*//')
+
+    # Gather context
+    local timestamp tty_id log_file
+    timestamp=$(date "+%Y-%m-%dT%H:%M:%S%z")
+    tty_id=$(tty 2>/dev/null || echo "no-tty")
+    log_file="$HOME/.bash_audit.log"
+
+    # Append structured entry
+    printf "[%s] [TTY:%s | PID:%s] [EXIT:%s] [CWD:%s] CMD: %s\n" \
+        "$timestamp" "$tty_id" "$$" "$exit_code" "$PWD" "$cmd" >> "$log_file"
+}
+
+export PROMPT_COMMAND="history -a; log_detailed_history; ${PROMPT_COMMAND}"
