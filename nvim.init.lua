@@ -100,3 +100,29 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = trim_whitespace_and_newlines_filetypes,
   callback = trim_whitespace_and_trailing_newlines,
 })
+
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+-- Rust LSP
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+-- On neovim v0.8 - v0.10
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'rust',
+  callback = function()
+    vim.lsp.start({
+      name = 'rust-analyzer',
+      cmd = { 'rust-analyzer' },
+      root_dir = vim.fs.dirname(vim.fs.find({ 'Cargo.toml', '.git' }, { upward = true })[1]),
+    })
+  end,
+})
+
+-- On neovim v0.11
+-- vim.lsp.config('rust_analyzer', {
+--   cmd = { 'rust-analyzer' },
+--   filetypes = { 'rust' },
+--   root_markers = { 'Cargo.toml', '.git' },
+-- })
+-- vim.lsp.enable('rust_analyzer')
