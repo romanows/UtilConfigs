@@ -15,6 +15,11 @@ workspace_auto_back_and_forth yes
 # super-tab will toggle workspaces
 bindsym $mod+Tab workspace back_and_forth
 
+# Clipboard manager to autosync clipboards
+exec --no-startup-id diodon
+bindsym $mod+y exec --no-startup-id diodon
+
+
 ## VIM-like-movement key re-bindings
 
 # Need to change the horizontal split command so we can reuse the "h" movement
